@@ -1,5 +1,5 @@
 import { useNavigate } from "@tanstack/react-router";
-import { AlertCircle, UserRoundCheck, X } from "lucide-react";
+import { AlertCircle, Hand, RotateCw, X } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
@@ -63,7 +63,7 @@ export function AvailabilityForm({ clubs, viewer, mine }: { clubs: ClubChoice[];
   const field = "h-12 w-full rounded-xl border bg-background px-4 font-semibold outline-none transition-colors focus:border-court";
   const submitButton = (className: string, label: string) => (
     <button type="submit" disabled={saving} className={`flex items-center justify-center gap-2 rounded-full bg-lime font-bold text-navy transition-[filter] hover:brightness-95 disabled:opacity-60 ${className}`}>
-      <UserRoundCheck className="h-5 w-5" />
+      {available ? <RotateCw className="h-5 w-5" /> : <Hand className="h-5 w-5" />}
       {saving ? "Enregistrement…" : label}
     </button>
   );
@@ -82,7 +82,11 @@ export function AvailabilityForm({ clubs, viewer, mine }: { clubs: ClubChoice[];
       <div className="min-w-0 divide-y rounded-3xl border bg-card shadow-lift">
         {until && (
           <p className="flex items-center gap-2 p-6 text-sm font-semibold sm:px-8">
-            <UserRoundCheck className="h-5 w-5 shrink-0 text-court" />
+            {/* Same live green dot as the "Dispo jusqu'au…" button on /joueurs. */}
+            <span aria-hidden className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime" />
+            </span>
             Vous êtes disponible jusqu'au {dayLabel(until)}. Enregistrer prolonge de {AVAILABILITY_DAYS} jours.
           </p>
         )}
@@ -147,7 +151,7 @@ export function AvailabilityForm({ clubs, viewer, mine }: { clubs: ClubChoice[];
         {/* Phones and tablets: the buttons end the form (large screens have them next to the preview). */}
         <div className="grid gap-3 p-6 sm:p-8 lg:hidden">
           {errorBox}
-          {submitButton("h-12 w-full", available ? `Enregistrer et prolonger ${AVAILABILITY_DAYS} jours` : "Me rendre disponible")}
+          {submitButton("h-12 w-full", available ? `Enregistrer et prolonger ${AVAILABILITY_DAYS} jours` : "Je suis dispo pour jouer")}
           {stopButton("text-muted-foreground hover:text-foreground")}
         </div>
       </div>
@@ -175,7 +179,7 @@ export function AvailabilityForm({ clubs, viewer, mine }: { clubs: ClubChoice[];
           </div>
           <div className="mt-6 grid gap-3">
             {errorBox}
-            {submitButton("h-12 w-full", available ? `Enregistrer et prolonger ${AVAILABILITY_DAYS} jours` : "Me rendre disponible")}
+            {submitButton("h-12 w-full", available ? `Enregistrer et prolonger ${AVAILABILITY_DAYS} jours` : "Je suis dispo pour jouer")}
             {stopButton("text-court-foreground/80 hover:text-court-foreground")}
           </div>
         </div>

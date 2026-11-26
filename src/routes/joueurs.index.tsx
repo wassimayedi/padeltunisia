@@ -1,6 +1,6 @@
 import { createFileRoute, Link, stripSearchParams, useNavigate } from "@tanstack/react-router";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
-import { CheckCircle2, ChevronDown, Lock, Plus, RotateCcw, SearchX, SlidersHorizontal, UserRound } from "lucide-react";
+import { ChevronDown, Hand, Lock, Pencil, RotateCcw, SearchX, SlidersHorizontal, UserRound } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { z } from "zod";
 
@@ -35,7 +35,7 @@ const faq = [
   },
   {
     q: "Comment apparaître dans la liste ?",
-    a: `Complétez votre profil (téléphone, genre, niveau), puis cliquez sur « Me rendre disponible ». Vous restez visible ${AVAILABILITY_DAYS} jours, et pouvez prolonger ou arrêter à tout moment.`,
+    a: `Complétez votre profil (téléphone, genre, niveau), puis cliquez sur « Je suis dispo pour jouer ». Vous restez visible ${AVAILABILITY_DAYS} jours, et pouvez prolonger ou arrêter à tout moment.`,
   },
   {
     q: "Puis-je rester anonyme ?",
@@ -222,11 +222,24 @@ function AvailabilityButton({ mine }: { mine: MyAvailability }) {
     <Link
       to="/joueurs/disponible"
       title={until ? `Disponible jusqu'au ${shortDay(new Date(until))}` : undefined}
-      // Two colours so the state reads at a glance: blue = the action, lime = "you are listed".
-      className={`flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-4 font-bold transition-[filter] hover:brightness-95 order-first lg:order-last lg:px-5 ${until ? "bg-lime text-navy" : "bg-court text-court-foreground"}`}
+      // Lime + raised hand = "I'm free to play"; navy + live green dot = "you are listed".
+      className={`flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-2xl px-4 font-bold transition-[filter] hover:brightness-95 order-first lg:order-last lg:px-5 ${until ? "bg-navy text-white" : "bg-lime text-navy"}`}
     >
-      {until ? <CheckCircle2 className="h-5 w-5 shrink-0" /> : <Plus className="h-5 w-5 shrink-0" />}
-      {until ? "Disponible · Modifier" : "Me rendre disponible"}
+      {until ? (
+        <>
+          <span aria-hidden className="relative flex h-2.5 w-2.5 shrink-0">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime" />
+          </span>
+          <span>Dispo jusqu'au {shortDay(new Date(until))}</span>
+          <span className="flex items-center gap-1 text-white/70"><Pencil className="h-4 w-4" />Modifier</span>
+        </>
+      ) : (
+        <>
+          <Hand className="h-5 w-5 shrink-0" />
+          Je suis dispo pour jouer
+        </>
+      )}
     </Link>
   );
 }
