@@ -65,7 +65,7 @@ export function Hero({ stats, freeCourtCities }: { stats: { clubs: number; court
           ))}
         </h1>
         <p data-hero-fade className="mt-5 max-w-lg text-base text-court-foreground/85 sm:text-lg">
-          Clubs, tournois, actualités et guides : tout le padel tunisien et international au même endroit.
+          Terrains libres, matchs ouverts et joueurs de votre niveau : trouvez où, quand et avec qui jouer au padel en Tunisie.
         </p>
         <div data-hero-fade className="mt-8 max-w-2xl">
           <FreeCourtSearch value={slot} cityGroups={freeCourtCities} onChange={setSlot} />

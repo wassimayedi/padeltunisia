@@ -86,8 +86,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { name: "theme-color", content: "#13295c" },
-      { title: "PadelTunisia — Clubs, tournois et actualités du padel en Tunisie" },
-      { name: "description", content: "Annuaire des clubs de padel en Tunisie, actualités, événements et guides." },
+      { title: "PadelTunisia — Terrains libres et partenaires de padel" },
+      { name: "description", content: "Trouvez un terrain libre, un match ouvert ou des joueurs de votre niveau dans les clubs de padel en Tunisie." },
       // Lets Google show large image previews (Discover, results). Child routes that set
       // their own robots tag (noindex pages) replace this one.
       { name: "robots", content: "max-image-preview:large" },
@@ -115,11 +115,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         type: "application/ld+json",
         children: JSON.stringify([
-          { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, url: absoluteUrl("/"), inLanguage: "fr" },
+          // alternateName: the .tn domain, so Google can tell this site apart from padeltunisia.com.
+          { "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: "padeltunisia.tn", url: absoluteUrl("/"), inLanguage: "fr" },
           {
             "@context": "https://schema.org",
             "@type": "Organization",
             name: SITE_NAME,
+            alternateName: "padeltunisia.tn",
+            description: "Terrains libres, matchs ouverts et joueurs de votre niveau : trouvez où, quand et avec qui jouer au padel en Tunisie.",
             url: absoluteUrl("/"),
             logo: absoluteUrl("/logo.webp"),
             email: CONTACT_EMAIL,
