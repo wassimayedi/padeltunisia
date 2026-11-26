@@ -13,7 +13,7 @@ import { siteUrl } from "../mcp/config.ts";
 export type SocialFormat = "post" | "story";
 
 /** Address shown on images and in captions; redirects to the site, keeping the path. */
-export const brandHost = "connect.padeltunisia.tn";
+export const brandHost = "padeltunisia.tn";
 
 const width = 1080;
 const heights: Record<SocialFormat, number> = { post: 1350, story: 1920 };
@@ -172,10 +172,10 @@ export async function renderSocialImage({
 }) {
   const height = heights[format];
   const story = format === "story";
-  const [photo, logo, semibold, extrabold] = await Promise.all([
+  const [photo, ball, semibold, extrabold] = await Promise.all([
     background({ data: imageData, url: imageUrl }, height),
-    // White Connect wordmark (400×64), as on the site footer.
-    asset("public/connect-white.webp").then((data) =>
+    // The ball icon (favicon art) before the "PadelTunisia" wordmark, as on the site footer.
+    asset("public/logo.webp").then((data) =>
       sharp(data).png().toBuffer(),
     ),
     font(600),
@@ -288,7 +288,12 @@ export async function renderSocialImage({
             fontSize: 34,
             fontWeight: 800,
           },
-          img(dataUri("image/png", logo), 250, 40),
+          el(
+            "div",
+            { display: "flex", alignItems: "center", gap: 14, fontSize: 40 },
+            img(dataUri("image/png", ball), 40, 40),
+            el("div", { display: "flex" }, "Padel", el("span", { color: lime }, "Tunisia")),
+          ),
           el(
             "div",
             { display: "flex", fontSize: 30, fontWeight: 600, color: lime },

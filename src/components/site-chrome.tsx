@@ -16,14 +16,17 @@ const nav = [
 ] as const;
 
 /**
- * `light`: white letters, for the header over the home page's hero photo. The O is a separate layer
- * (same 400×64 canvas) so it can drop in like a ball on load and spin on hover (styles.css).
+ * "PadelTunisia" wordmark. `light`: white/lime letters, for the header over the home page's hero
+ * photo. The ball drops in on load and lifts on hover; the letters are revealed after (styles.css).
  */
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link to="/" className="group relative flex shrink-0 items-center">
-      <img src={light ? "/connect-letters-white.webp" : "/connect-letters.webp"} alt="Connect" width={150} height={24} className="logo-letters h-6 w-auto" />
-      <img src="/connect-ball.webp" alt="" aria-hidden="true" width={150} height={24} className="logo-ball absolute left-0 h-6 w-auto" />
+    <Link to="/" className="group flex shrink-0 items-center gap-2">
+      {/* The ball alone (favicon art), so it drops and lifts around its own centre. */}
+      <img src="/logo.webp" alt="" aria-hidden="true" width={24} height={24} className="logo-ball h-6 w-6" style={{ transformOrigin: "center" }} />
+      <span className={`logo-letters font-display text-xl font-extrabold leading-none tracking-tight ${light ? "text-white" : "text-navy"}`}>
+        Padel <span className={light ? "text-lime" : "text-court"}>Tunisia</span>
+      </span>
     </Link>
   );
 }
@@ -80,9 +83,11 @@ export function SiteFooter() {
     <footer className="mt-24 bg-navy text-primary-foreground">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src="/connect-white.webp" alt="Connect" width={150} height={24} loading="lazy" className="mb-1 h-6 w-auto" />
-          <p className="font-display text-xl font-extrabold">Padel<span className="text-lime">Tunisia</span></p>
-          <p className="mt-3 text-sm text-primary-foreground/70">L'annuaire et le média du padel en Tunisie : clubs, actualités, tournois et guides.</p>
+          <p className="flex items-center gap-2 font-display text-xl font-extrabold">
+            <img src="/logo.webp" alt="" aria-hidden="true" width={24} height={24} loading="lazy" className="h-6 w-6" />
+            <span>Padel<span className="text-lime">Tunisia</span></span>
+          </p>
+          <p className="mt-3 text-sm text-primary-foreground/70">Trouvez votre terrain, votre match et vos partenaires de padel en Tunisie : terrains libres, matchs ouverts et joueurs de votre niveau.</p>
         </div>
         <nav aria-label="Pied de page" className="grid content-start gap-2 text-sm">
           <p className="mb-1 text-xs font-bold uppercase tracking-wider text-lime">Explorer</p>

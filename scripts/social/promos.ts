@@ -111,7 +111,7 @@ export const promos: Promo[] = [
         ? null
         : {
             title: "Tu cherches un club de padel près de chez toi ?",
-            text: `${s.clubs} clubs dans ${s.cities} villes : adresses, terrains, horaires et contacts, tout est sur Connect.`,
+            text: `${s.clubs} clubs dans ${s.cities} villes : adresses, terrains, horaires et contacts, tout est sur PadelTunisia.`,
             cta: "Trouve ton club",
             path: "/clubs",
           },
@@ -165,7 +165,7 @@ export const promos: Promo[] = [
     photoQuery: "padel players doubles",
     build: () => ({
       title: "Il vous manque un 4e joueur ?",
-      text: "Crée ton match sur Connect : choisis ton club, ton créneau et le niveau, les joueurs te rejoignent.",
+      text: "Crée ton match sur PadelTunisia : choisis ton club, ton créneau et le niveau, les joueurs te rejoignent.",
       cta: "Crée ton match",
       path: "/matchs/creer",
     }),
@@ -217,7 +217,7 @@ export const promos: Promo[] = [
         ? null
         : {
             title: `Prochain tournoi : ${s.nextEvent.title}`,
-            text: `Dès le ${frenchDay(s.nextEvent.startDate)}${s.nextEvent.venue ? ` à ${s.nextEvent.venue}` : ""}. Dates, inscription et tableaux : toutes les infos sur Connect.`,
+            text: `Dès le ${frenchDay(s.nextEvent.startDate)}${s.nextEvent.venue ? ` à ${s.nextEvent.venue}` : ""}. Dates, inscription et tableaux : toutes les infos sur PadelTunisia.`,
             cta: "Voir le tournoi",
             path: `/evenements/${s.nextEvent.slug}`,
           },
@@ -291,12 +291,12 @@ export const promos: Promo[] = [
   // Everything
   {
     key: "all-in-one",
-    category: "Connect",
+    category: "PadelTunisia",
     photoQuery: "padel",
     build: (s) => ({
       title: "Clubs, terrains, matchs, tournois : tout le padel en Tunisie",
       text: `${s.clubs >= 5 ? `${s.clubs} clubs, des` : "Des"} matchs ouverts et le calendrier des tournois : une seule adresse pour savoir où, quand et avec qui jouer.`,
-      cta: "Découvre Connect",
+      cta: "Découvre PadelTunisia",
       path: "/",
     }),
   },
